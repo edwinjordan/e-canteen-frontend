@@ -1,0 +1,117 @@
+import React, { Suspense, useState, useEffect } from 'react';
+import { Outlet } from 'react-router-dom';
+import { I18nProvider } from '../_metronic/i18n/i18nProvider';
+import { LayoutProvider, LayoutSplashScreen } from '../_metronic/layout/core';
+import { MasterInit } from '../_metronic/layout/MasterInit';
+import { AuthInit, useAuth } from './modules/auth';
+import ToastNotifFcm from './modules/Helper/Toast/ToastNotifFcm';
+import { toAbsoluteUrl } from '../_metronic/helpers';
+import { onMessage, getToken } from 'firebase/messaging';
+import { messaging } from '../firebase';
+import { publicKey } from '../firebaseconfig';
+import notificationApi from './modules/Helper/services/api/notificationApi';
+
+const App = () => {
+	const { currentUser } = useAuth();
+	const [show, setShow] = useState(false);
+	const [notificationPermission, setNotificationPermission] =
+		useState<NotificationPermission>('default');
+	const [notif, setNotif] = useState<NotificationType>({
+		title: '',
+		message: '',
+	});
+
+	//  request permission notification browser
+	if ('Notification' in window) {
+		Notification.requestPermission().then((permission) => {
+			setNotificationPermission(permission);
+		});
+	} else {
+		console.log('This browser does not support notifications!');
+	}
+
+	useEffect(() => {
+		// check permission notification browser
+		if (Notification.permission === 'granted') {
+			if ('serviceWorker' in navigator) {
+				try {
+					navigator.serviceWorker
+						.register('/firebase-messaging-sw.js', {scope: 'https://iams-prod.skwn.dev/dev/'})
+						.then(async function () {
+							const messagingApp = await messaging();
+
+							if (!messagingApp) {
+								console.log(
+									'Firebase Messaging is not supported.'
+								);
+								return;
+							}
+
+							// get FCM token client
+							const getFcmTokenClient = await getToken(
+								messagingApp,
+								{
+									vapidKey: publicKey,
+								}
+							);
+							console.log('Token client: ', getFcmTokenClient);
+
+							if (currentUser) {
+								// save token client to database
+								await notificationApi.setTokenFcm(
+									currentUser?.data?.UserId,
+									getFcmTokenClient
+								);
+							}
+
+							// Listen to messages when your app is in the foreground
+							onMessage(messagingApp, (payload) => {
+								if (payload) {
+									setShow(true);
+									const decodedMessage = JSON.parse(
+										payload?.notification?.body
+											? payload?.notification?.body
+											: ''
+									);
+									setNotif({
+										title: payload?.notification?.title,
+										message: decodedMessage?.message,
+									});
+								} else {
+									setShow(false);
+								}
+							});
+						})
+						.catch(function (error) {
+							console.log(
+								'Service Worker registration failed:',
+								error
+							);
+						});
+				} catch (error) {
+					console.log('error: ', error);
+				}
+			}
+		}
+	}, [notificationPermission, currentUser]);
+
+	return (
+		<Suspense fallback={<LayoutSplashScreen />}>
+			<I18nProvider>
+				<LayoutProvider>
+					<AuthInit>
+						<ToastNotifFcm
+							active={show}
+							close={setShow}
+							dataNotif={notif}
+						/>
+						<Outlet />
+						<MasterInit />
+					</AuthInit>
+				</LayoutProvider>
+			</I18nProvider>
+		</Suspense>
+	);
+};
+
+export { App };

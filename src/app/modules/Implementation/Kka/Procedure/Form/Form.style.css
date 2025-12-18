@@ -1,0 +1,10 @@
+input::file-selector-button {
+  background-color: #174ca1 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 5px !important;
+  padding: 2px 4px !important;
+  margin-left: 2px !important;
+  font-size: 10px !important;
+  cursor: pointer;
+}

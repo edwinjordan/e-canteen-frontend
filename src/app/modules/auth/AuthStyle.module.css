@@ -1,0 +1,27 @@
+.heading {
+     color: white;
+     font-size: 48px;
+     font-weight: 500;
+     padding: 30px;
+}
+
+.left {
+     width: 40% !important;
+     height: 100% !important;
+     display: block;
+
+}
+.right {
+     width: 60%;
+     height: 100%;
+     display: block;
+}
+
+@media only screen and (max-width: 1000px) {
+     .left {
+          width: 100% !important;
+     }
+     .right {
+          display: none !important;
+     }
+}

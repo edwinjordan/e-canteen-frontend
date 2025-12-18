@@ -1,0 +1,87 @@
+.pos-container {
+	padding: 20px;
+	min-height: 100vh;
+}
+
+.hover-elevate-up {
+	transition: all 0.3s ease;
+}
+
+.hover-elevate-up:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 0.5rem 1.5rem 0.5rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.sticky-top {
+	position: sticky;
+}
+
+/* Cart Item Animations */
+.cart-item-enter {
+	opacity: 0;
+	transform: translateX(50px);
+}
+
+.cart-item-enter-active {
+	opacity: 1;
+	transform: translateX(0);
+	transition: opacity 300ms, transform 300ms;
+}
+
+.cart-item-exit {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.cart-item-exit-active {
+	opacity: 0;
+	transform: translateX(50px);
+	transition: opacity 300ms, transform 300ms;
+}
+
+/* Badge Styles */
+.badge-light-primary {
+	background-color: #e1f0ff;
+	color: #006ce7;
+}
+
+.badge-light-info {
+	background-color: #e1f7ff;
+	color: #0095e8;
+}
+
+.badge-light-danger {
+	background-color: #ffe1e1;
+	color: #e70000;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+	.sticky-top {
+		position: relative;
+		top: 0 !important;
+	}
+}
+
+/* Modal Overlay */
+.modal.show {
+	display: block;
+}
+
+/* Custom Scrollbar */
+.card-body::-webkit-scrollbar {
+	width: 6px;
+}
+
+.card-body::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+	background: #888;
+	border-radius: 3px;
+}
+
+.card-body::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}

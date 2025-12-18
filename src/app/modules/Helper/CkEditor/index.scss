@@ -1,0 +1,21 @@
+.min-height .ck-editor__editable {
+  min-height: 200px;
+}
+
+.fit-content .ck-editor__editable {
+  min-height: fit-content;
+}
+
+.disabled-ckeditor .ck-editor__editable:not(.ck-focused) {
+  border: 0px !important;
+  background-color: transparent !important;
+}
+
+.toolbar-border .ck.ck-editor__top .ck-sticky-panel .ck-sticky-panel__content {
+  border-width: 0px !important;
+}
+
+.no-padding .ck.ck-editor__editable_inline {
+  padding: 0px !important;
+  padding-right: 7px !important;
+}

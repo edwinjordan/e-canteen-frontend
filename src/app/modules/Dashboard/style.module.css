@@ -1,0 +1,22 @@
+.bg__card {
+  background-repeat: no-repeat;
+  background-position: right 30px;
+}
+
+/* Styles for table CKEditor */
+figure table {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+}
+
+figure tbody {
+  border: 1px solid #ddd;
+}
+
+figure th,
+figure td {
+  text-align: left;
+  padding: 8px !important;
+  border: 1px solid #ddd;
+}

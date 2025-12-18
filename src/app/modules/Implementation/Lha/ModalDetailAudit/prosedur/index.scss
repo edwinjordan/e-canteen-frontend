@@ -1,0 +1,18 @@
+@media only screen and (max-width: 992px) {
+    .procedure-detail-0,
+    li[role="tab"] {
+        width: initial !important;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    .procedure-detail-0 {
+        margin-top: -20px;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .procedure-detail-0 {
+        margin-top: -23.5px;
+    }
+}
